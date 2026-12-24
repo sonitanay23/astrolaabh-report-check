@@ -1,0 +1,673 @@
+[
+  {
+    "file": "gia_guide.pdf",
+    "split": "dev",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "GIA",
+        "got": "GIA"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "2231461567",
+        "got": "2231461567"
+      },
+      "date": {
+        "ok": true,
+        "expected": "December 09, 2024",
+        "got": "December 09, 2024"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Emerald",
+        "got": "Emerald"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Beryl",
+        "got": "Beryl"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 8.78,
+        "got": 8.78
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "not_stated",
+        "got": "not_stated"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Colombia",
+        "got": "Colombia"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "agl_9999013.jpg",
+    "split": "dev",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "AGL",
+        "got": "American Gemological Laboratories"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "SAMPLE013",
+        "got": "SAMPLE013"
+      },
+      "date": {
+        "ok": true,
+        "expected": "10 January 2018",
+        "got": "10 January 2018"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Emerald",
+        "got": "Emerald"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Beryl",
+        "got": "Beryl"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 3.89,
+        "got": 3.89
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "not_stated",
+        "got": "not_stated"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Colombia",
+        "got": "Colombia"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "agl_9999021.jpg",
+    "split": "dev",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "AGL",
+        "got": "American Gemological Laboratories"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "SAMPLE021",
+        "got": "SAMPLE021"
+      },
+      "date": {
+        "ok": true,
+        "expected": "10 January 2018",
+        "got": "10 January 2018"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Ruby",
+        "got": "Ruby"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Corundum",
+        "got": "Corundum"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 10.9,
+        "got": 10.9
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "no_evidence_of_heating",
+        "got": "no_evidence_of_heating"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Burma (Myanmar)",
+        "got": "Burma (Myanmar)"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "lotus_3248-4183S.pdf",
+    "split": "dev",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "Lotus Gemology",
+        "got": "Lotus Gemology"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "3248-4183",
+        "got": "3248-4183"
+      },
+      "date": {
+        "ok": true,
+        "expected": "11 November 2025",
+        "got": "11 November 2025"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Sapphire",
+        "got": "Sapphire"
+      },
+      "material": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 3.02,
+        "got": 3.02
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "no_evidence_of_heating",
+        "got": "no_evidence_of_heating"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Pakistan",
+        "got": "Pakistan"
+      }
+    },
+    "models": [
+      "gemini-3.7-flash"
+    ]
+  },
+  {
+    "file": "igi_sample_2.png",
+    "split": "dev",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "IGI",
+        "got": "INTERNATIONAL GEMOLOGICAL INSTITUTE"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "571385211",
+        "got": "571385211"
+      },
+      "date": {
+        "ok": true,
+        "expected": "April 12, 2023",
+        "got": "April 12, 2023"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Emerald",
+        "got": "Emerald"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Beryl",
+        "got": "Beryl"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 4.04,
+        "got": 4.04
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "not_stated",
+        "got": "not_stated"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "agl_9999022.jpg",
+    "split": "holdout",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "AGL",
+        "got": "American Gemological Laboratories"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "SAMPLE022",
+        "got": "SAMPLE022"
+      },
+      "date": {
+        "ok": true,
+        "expected": "10 January 2018",
+        "got": "10 January 2018"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Sapphire",
+        "got": "Sapphire"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Corundum",
+        "got": "Corundum"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 20.73,
+        "got": 20.73
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "stated_by_client",
+        "got": "stated_by_client"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "no_evidence_of_heating",
+        "got": "no_evidence_of_heating"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Burma (Myanmar)",
+        "got": "Burma (Myanmar)"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "lotus_6293-3651S.pdf",
+    "split": "holdout",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "Lotus Gemology",
+        "got": "LOTUS"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "6293-3651",
+        "got": "6293-3651"
+      },
+      "date": {
+        "ok": true,
+        "expected": "21 July 2025",
+        "got": "21 July 2025"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Parti-color sapphire",
+        "got": "SAPPHIRE"
+      },
+      "material": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 4.14,
+        "got": 4.14
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "no_evidence_of_heating",
+        "got": "no_evidence_of_heating"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Pakistan",
+        "got": "Pakistan"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "agl_9999017.jpg",
+    "split": "holdout",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "AGL",
+        "got": "American Gemological Laboratories"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "SAMPLE017",
+        "got": "SAMPLE017"
+      },
+      "date": {
+        "ok": true,
+        "expected": "10 January 2018",
+        "got": "10 January 2018"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Aquamarine",
+        "got": "Aquamarine"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Beryl",
+        "got": "Beryl"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 54.1,
+        "got": 54.1
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "not_stated",
+        "got": "not_stated"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "agl_9999018.jpg",
+    "split": "holdout",
+    "correct": 9,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "AGL",
+        "got": "American Gemological Laboratories"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "SAMPLE018",
+        "got": "SAMPLE018"
+      },
+      "date": {
+        "ok": true,
+        "expected": "10 January 2018",
+        "got": "10 January 2018"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Alexandrite",
+        "got": "Alexandrite"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Chrysoberyl",
+        "got": "Chrysoberyl"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 2.71,
+        "got": 2.71
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": false,
+        "expected": "no_evidence_of_heating",
+        "got": "not_stated"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "Brazil",
+        "got": "Brazil"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "igi_sample_1.jpg",
+    "split": "holdout",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "date": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "material": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "weight": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "not_stated",
+        "got": "not_stated"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  },
+  {
+    "file": "real_listings/9gems_pukhraj_iigj.jpg",
+    "split": "dev",
+    "correct": 10,
+    "total": 10,
+    "fields": {
+      "lab": {
+        "ok": true,
+        "expected": "IIGJ Research & Laboratories Centre (GJEPC)",
+        "got": "IIGJ Research & Laboratories"
+      },
+      "report_number": {
+        "ok": true,
+        "expected": "M4574CA166171",
+        "got": "M4574CA166171"
+      },
+      "date": {
+        "ok": true,
+        "expected": "17/06/2022",
+        "got": "17/06/2022"
+      },
+      "variety": {
+        "ok": true,
+        "expected": "Sapphire",
+        "got": "SAPPHIRE"
+      },
+      "material": {
+        "ok": true,
+        "expected": "Corundum",
+        "got": "Corundum"
+      },
+      "natural": {
+        "ok": true,
+        "expected": "natural",
+        "got": "natural"
+      },
+      "weight": {
+        "ok": true,
+        "expected": 2.03,
+        "got": 2.03
+      },
+      "weight_basis": {
+        "ok": true,
+        "expected": "measured",
+        "got": "measured"
+      },
+      "heat": {
+        "ok": true,
+        "expected": "no_evidence_of_heating",
+        "got": "no_evidence_of_heating"
+      },
+      "origin": {
+        "ok": true,
+        "expected": "unknown",
+        "got": "unknown"
+      }
+    },
+    "models": [
+      "gemini-3.6-flash"
+    ]
+  }
+]

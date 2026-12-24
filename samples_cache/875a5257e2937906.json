@@ -1,0 +1,158 @@
+{
+  "file": "T4_blurry_scan.jpg",
+  "processed_at": "2026-12-24T17:21:38+00:00",
+  "model": "gemini-3.6-flash",
+  "is_lab_report": true,
+  "pages": [
+    {
+      "page": 1,
+      "text_source": "ai_transcription"
+    }
+  ],
+  "fields": {
+    "lab_name": {
+      "status": "found",
+      "value": "Sample Gem Testing Lab",
+      "evidence": {
+        "page": 1,
+        "quote": "Sample Gem Testing Lab",
+        "match": "exact"
+      }
+    },
+    "report_number": {
+      "status": "found",
+      "value": "STL-16-2001",
+      "evidence": {
+        "page": 1,
+        "quote": "STL-16-2001",
+        "match": "exact"
+      },
+      "needs_confirmation": true
+    },
+    "report_date": {
+      "status": "found",
+      "value": "05 December 2024",
+      "evidence": {
+        "page": 1,
+        "quote": "05 December 2024",
+        "match": "exact"
+      },
+      "needs_confirmation": true
+    },
+    "material": {
+      "status": "found",
+      "value": "Corundum",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Corundum",
+        "match": "exact"
+      }
+    },
+    "variety": {
+      "status": "found",
+      "value": "Ruby",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Ruby",
+        "match": "exact"
+      }
+    },
+    "identity_statement": {
+      "status": "found",
+      "value": "Natural Corundum",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Corundum",
+        "match": "exact"
+      }
+    },
+    "weight": {
+      "status": "found",
+      "value": "10.90 ct",
+      "evidence": {
+        "page": 1,
+        "quote": "10.90 ct",
+        "match": "exact"
+      },
+      "needs_confirmation": true
+    },
+    "treatment": {
+      "status": "found",
+      "value": "No indications of heating",
+      "evidence": {
+        "page": 1,
+        "quote": "No indications of heating",
+        "match": "exact"
+      }
+    },
+    "origin": {
+      "status": "found",
+      "value": "Burma (Myanmar)",
+      "evidence": {
+        "page": 1,
+        "quote": "Burma (Myanmar)",
+        "match": "exact"
+      }
+    }
+  },
+  "conclusions": {
+    "natural_status": "natural",
+    "weight_value": 10.9,
+    "weight_unit": "ct",
+    "weight_basis": "as_reported_by_lab",
+    "heat_status": "no_evidence_of_heating",
+    "clarity_enhancement": "not_stated",
+    "origin_stated": true
+  },
+  "warnings": [
+    "Need a clearer scan: this photo is blurry or faint, so letters and numbers may be misread. Check the report number, date and weight against a clear photo or the original PDF before relying on them.",
+    "Document contains text indicating it is a test document: *SYNTHETIC TEST DOCUMENT - NOT A REAL LAB REPORT*"
+  ],
+  "authenticity": {
+    "checked": false,
+    "note": "This tool reads what the document says. It cannot tell whether the document is genuine, unaltered, or belongs to this stone. Only the issuing lab can confirm that.",
+    "lab": "Sample Gem Testing Lab",
+    "url": null,
+    "report_number": "STL-16-2001",
+    "pin": null,
+    "needs": [
+      "report number"
+    ],
+    "lab_note": "Find the issuing lab's report verification page.",
+    "printed_verification_site": null,
+    "automatic": null,
+    "how_to_verify": "Find the issuing lab's report verification page and enter the report number."
+  },
+  "transcripts": {
+    "1": "Sample Gem Testing Lab\n\nSTL-16-2001\n\n05 December 2024\n\nOne loose stone\n\n10.90 ct\n\nCushion, mixed cut\n\nRed\n\nNatural Ruby\n\nNatural Corundum\n\nNo indications of heating\n\nBurma (Myanmar)\n\n*SYNTHETIC TEST DOCUMENT - NOT A REAL LAB REPORT*"
+  },
+  "usage": [
+    {
+      "step": "transcribe",
+      "model": "gemini-3.8-flash",
+      "input_tokens": 1227,
+      "output_tokens": 301,
+      "seconds": 233.79
+    },
+    {
+      "step": "extract",
+      "model": "gemini-3.6-flash",
+      "input_tokens": 760,
+      "output_tokens": 420,
+      "seconds": 28.05
+    }
+  ],
+  "scan_quality": [
+    {
+      "page": 1,
+      "sharpness": 13.0,
+      "contrast": 41.0,
+      "unclear": true,
+      "reasons": [
+        "blurry",
+        "faint (low contrast)"
+      ]
+    }
+  ],
+  "unclear_scan": true
+}

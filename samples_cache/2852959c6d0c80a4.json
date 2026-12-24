@@ -1,0 +1,115 @@
+{
+  "file": "T1_neelam_no_origin.pdf",
+  "processed_at": "2026-12-24T16:19:57+00:00",
+  "model": "gemini-3.6-flash",
+  "is_lab_report": true,
+  "pages": [
+    {
+      "page": 1,
+      "text_source": "pdf_text_layer"
+    }
+  ],
+  "fields": {
+    "lab_name": {
+      "status": "found",
+      "value": "Sample Gem Testing Lab",
+      "evidence": {
+        "page": 1,
+        "quote": "Sample Gem Testing Lab",
+        "match": "exact"
+      }
+    },
+    "report_number": {
+      "status": "found",
+      "value": "STL-26-1001",
+      "evidence": {
+        "page": 1,
+        "quote": "STL-26-1001",
+        "match": "exact"
+      }
+    },
+    "report_date": {
+      "status": "found",
+      "value": "02 December 2026",
+      "evidence": {
+        "page": 1,
+        "quote": "02 December 2026",
+        "match": "exact"
+      }
+    },
+    "material": {
+      "status": "found",
+      "value": "Natural Corundum",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Corundum",
+        "match": "exact"
+      }
+    },
+    "variety": {
+      "status": "found",
+      "value": "Sapphire",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Sapphire",
+        "match": "exact"
+      }
+    },
+    "identity_statement": {
+      "status": "found",
+      "value": "Natural Sapphire",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Sapphire",
+        "match": "exact"
+      }
+    },
+    "weight": {
+      "status": "found",
+      "value": "5.21 ct",
+      "evidence": {
+        "page": 1,
+        "quote": "5.21 ct",
+        "match": "exact"
+      }
+    },
+    "treatment": {
+      "status": "unknown",
+      "reason": "not stated in the report"
+    },
+    "origin": {
+      "status": "unknown",
+      "reason": "not stated in the report"
+    }
+  },
+  "conclusions": {
+    "natural_status": "natural",
+    "weight_value": 5.21,
+    "weight_unit": "ct",
+    "weight_basis": "as_reported_by_lab",
+    "heat_status": "not_stated",
+    "clarity_enhancement": "not_stated",
+    "origin_stated": false
+  },
+  "warnings": [
+    "Document contains text stating 'SYNTHETIC TEST DOCUMENT - NOT A REAL LAB REPORT'."
+  ],
+  "authenticity": {
+    "checked": false,
+    "note": "This tool only reads what the document says. It cannot tell whether the document is genuine or belongs to this stone.",
+    "how_to_verify": "Find the issuing lab's report-check page and enter the report number."
+  },
+  "transcripts": {
+    "1": "Sample Gem Testing Lab\nGemstone Identification Report\n\n\nReport No:   STL-26-1001\n\nDate:   02 December 2026\n\nObject:   One loose stone\n\nWeight:   5.21 ct\n\nShape and cut:   Oval, mixed cut\n\nColour:   Blue\n\nIdentification:   Natural Sapphire\n\nSpecies:   Natural Corundum\n\nComments:   The stone examined is a natural corundum of blue colour.\n\n\n\n\n\nSYNTHETIC TEST DOCUMENT - NOT A REAL LAB REPORT"
+  },
+  "usage": [
+    {
+      "step": "extract",
+      "model": "gemini-3.6-flash",
+      "input_tokens": 748,
+      "output_tokens": 348
+    }
+  ],
+  "scan_quality": [],
+  "unclear_scan": false
+}

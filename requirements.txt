@@ -1,0 +1,6 @@
+google-genai
+pymupdf
+requests
+streamlit
+pillow
+numpy

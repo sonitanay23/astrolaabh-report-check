@@ -1,0 +1,13 @@
+.env
+.streamlit/secrets.toml
+venv/
+uploads/
+outputs/
+__pycache__/
+*.pyc
+.DS_Store
+.agents/
+.claude/
+# real lab reports belong to their labs/sellers: keep only the synthetic test cases
+reports/*
+!reports/test_cases/

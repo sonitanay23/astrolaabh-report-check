@@ -1,0 +1,149 @@
+{
+  "file": "T2a_ruby_first.png",
+  "processed_at": "2026-12-24T16:53:08+00:00",
+  "model": "gemini-3.6-flash",
+  "is_lab_report": true,
+  "pages": [
+    {
+      "page": 1,
+      "text_source": "ai_transcription"
+    }
+  ],
+  "fields": {
+    "lab_name": {
+      "status": "found",
+      "value": "Sample Gem Testing Lab",
+      "evidence": {
+        "page": 1,
+        "quote": "Sample Gem Testing Lab",
+        "match": "exact"
+      }
+    },
+    "report_number": {
+      "status": "found",
+      "value": "STL-26-2001",
+      "evidence": {
+        "page": 1,
+        "quote": "STL-26-2001",
+        "match": "exact"
+      }
+    },
+    "report_date": {
+      "status": "found",
+      "value": "05 December 2026",
+      "evidence": {
+        "page": 1,
+        "quote": "05 December 2026",
+        "match": "exact"
+      }
+    },
+    "material": {
+      "status": "found",
+      "value": "Natural Corundum",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Corundum",
+        "match": "exact"
+      }
+    },
+    "variety": {
+      "status": "found",
+      "value": "Ruby",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Ruby",
+        "match": "exact"
+      }
+    },
+    "identity_statement": {
+      "status": "found",
+      "value": "Natural Ruby",
+      "evidence": {
+        "page": 1,
+        "quote": "Natural Ruby",
+        "match": "exact"
+      }
+    },
+    "weight": {
+      "status": "found",
+      "value": "10.90 ct",
+      "evidence": {
+        "page": 1,
+        "quote": "10.90 ct",
+        "match": "exact"
+      }
+    },
+    "treatment": {
+      "status": "found",
+      "value": "No indications of heating",
+      "evidence": {
+        "page": 1,
+        "quote": "No indications of heating",
+        "match": "exact"
+      }
+    },
+    "origin": {
+      "status": "found",
+      "value": "Burma (Myanmar)",
+      "evidence": {
+        "page": 1,
+        "quote": "Burma (Myanmar)",
+        "match": "exact"
+      }
+    }
+  },
+  "conclusions": {
+    "natural_status": "natural",
+    "weight_value": 10.9,
+    "weight_unit": "ct",
+    "weight_basis": "as_reported_by_lab",
+    "heat_status": "no_evidence_of_heating",
+    "clarity_enhancement": "not_stated",
+    "origin_stated": true
+  },
+  "warnings": [
+    "Document marked as 'SYNTHETIC TEST DOCUMENT - NOT A REAL LAB REPORT'."
+  ],
+  "authenticity": {
+    "checked": false,
+    "note": "This tool reads what the document says. It cannot tell whether the document is genuine, unaltered, or belongs to this stone. Only the issuing lab can confirm that.",
+    "lab": "Sample Gem Testing Lab",
+    "url": null,
+    "report_number": "STL-26-2001",
+    "pin": null,
+    "needs": [
+      "report number"
+    ],
+    "lab_note": "Find the issuing lab's report verification page.",
+    "printed_verification_site": null,
+    "automatic": null,
+    "how_to_verify": "Find the issuing lab's report verification page and enter the report number."
+  },
+  "transcripts": {
+    "1": "Sample Gem Testing Lab\nGemstone Identification Report\n\nReport No STL-26-2001\nDate 05 December 2026\nObject One loose stone\nWeight 10.90 ct\nShape and cut Cushion, mixed cut\nColour Red\nIdentification Natural Ruby\nSpecies Natural Corundum\nTreatment No indications of heating\nOrigin Burma (Myanmar)\n\nSYNTHETIC TEST DOCUMENT - NOT A REAL LAB REPORT"
+  },
+  "usage": [
+    {
+      "step": "transcribe",
+      "model": "gemini-3.6-flash",
+      "input_tokens": 1255,
+      "output_tokens": 90
+    },
+    {
+      "step": "extract",
+      "model": "gemini-3.6-flash",
+      "input_tokens": 775,
+      "output_tokens": 412
+    }
+  ],
+  "scan_quality": [
+    {
+      "page": 1,
+      "sharpness": 154.0,
+      "contrast": 235.0,
+      "unclear": false,
+      "reasons": []
+    }
+  ],
+  "unclear_scan": false
+}
