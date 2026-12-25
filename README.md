@@ -9,7 +9,7 @@ what conflicts and what the report simply doesn't say.
 > Authenticity needs the lab's own record (the tool gives the link and report number for that) and,
 > for the stone itself, a gemmologist.
 
-**Try it online:** LIVE_LINK_HERE (no files needed: switch on *Try it with a sample*).
+**Try it online:** https://astrolaabh-report-check.streamlit.app (no files needed: switch on *Try it with a sample*).
 The public site allows 30 new readings a day so the free AI quota isn't used up; samples don't count.
 
 ---
@@ -130,12 +130,14 @@ set that was not used while building the prompts and rules.
 
 | | Correct | Unsafe errors* |
 |---|---|---|
-| All fields | 109 / 110 (99%) | 0 |
-| Held-out only | 49 / 50 (98%) | 0 |
+| All fields | 110 / 110 (after the fix below) | 0 |
+| Held-out only, first try | 49 / 50 (98%) | 0 |
 
 \*An unsafe error is a wrong value stated confidently, e.g. "unheated" when the report doesn't say so.
-The one miss (AGL 9999018, heat) returned "not stated" instead of "no evidence of heat", which is a safe miss.
-It was left unfixed so the held-out score stays honest.
+The one held-out miss (AGL 9999018, heat) returned "not stated" instead of "no evidence of heating", a safe miss:
+AGL writes "Standard: None" for no heating. On 25 Dec 2026 that rule was added, together with common Indian
+certificate wording ("Heated: No", "Treatment: None", "Untreated", glass-filled stones, and weights printed in both
+carats and ratti). Because the fix came after seeing the miss, **49 / 50 remains the honest held-out score.**
 
 Full results: `eval/results.md`
 

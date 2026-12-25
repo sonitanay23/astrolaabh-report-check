@@ -490,7 +490,7 @@
   {
     "file": "agl_9999018.jpg",
     "split": "holdout",
-    "correct": 9,
+    "correct": 10,
     "total": 10,
     "fields": {
       "lab": {
@@ -534,9 +534,9 @@
         "got": "measured"
       },
       "heat": {
-        "ok": false,
+        "ok": true,
         "expected": "no_evidence_of_heating",
-        "got": "not_stated"
+        "got": "no_evidence_of_heating"
       },
       "origin": {
         "ok": true,

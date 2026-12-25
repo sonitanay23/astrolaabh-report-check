@@ -126,9 +126,17 @@ def _verify_block(result, lab_record_given):
             + f"<p class='small'>{' '.join(n for n in notes if n)}</p></div>")
 
 
-def render(result, claim=None, claim_rows=None, second=None, report_rows=None, second_is_lab_record=False):
+def overall(result, claim_rows=None, second=None, report_rows=None, second_is_lab_record=False):
+    """The rows that count, their tallies and the one-line verdict (shared by the page and the PDF card)."""
     rows = (claim_rows or []) + [r for r in (report_rows or []) if r["status"] != "note"]
     counts, verdict = summarise(rows)
+    if report_rows and not claim_rows and not second_is_lab_record:
+        if counts["conflict"]:
+            verdict = "Do not proceed yet: the two reports disagree."
+        elif counts["unconfirmed"]:
+            verdict = "Proceed with care: the two reports do not cover the same points."
+        elif rows:
+            verdict = "The two reports agree on everything that was checked."
     if second_is_lab_record and any(r["status"] == "conflict" for r in (report_rows or [])):
         verdict = "The seller's report does not match the lab's own record. Treat the document as unreliable."
     unclear = [r for r in (result, second) if r and r.get("unclear_scan")]
@@ -136,6 +144,11 @@ def render(result, claim=None, claim_rows=None, second=None, report_rows=None, s
         verdict = "Need a clearer scan before deciding."
     if not result["is_lab_report"]:
         verdict = "This file does not look like a gemstone laboratory report."
+    return rows, counts, verdict, unclear
+
+
+def render(result, claim=None, claim_rows=None, second=None, report_rows=None, second_is_lab_record=False):
+    rows, counts, verdict, unclear = overall(result, claim_rows, second, report_rows, second_is_lab_record)
     chips = (f"<div class='chips'><span class='ok'><span class='dot'></span>{counts['match']} match</span>"
              f"<span class='bad'><span class='dot'></span>{counts['conflict']} {'does' if counts['conflict'] == 1 else 'do'} not match</span>"
              f"<span class='warn'><span class='dot'></span>{counts['unconfirmed']} not confirmed</span></div>") if rows else ""

@@ -15,7 +15,9 @@ import streamlit as st
 from gemx.claims import parse_claim
 from gemx.compare import compare_claim, compare_reports
 from gemx.costs import PROVIDERS, USD_INR, cost_of, per_check
+from gemx.card import report_card
 from gemx.render import render
+from gemx.rules import interpret
 
 ROOT = Path(__file__).parent
 UPLOADS = ROOT / "uploads"
@@ -51,6 +53,10 @@ class SampleFile:
 
     def getvalue(self):
         return self._data
+
+
+class LimitReached(Exception):
+    """The daily cap on new AI readings for the public site."""
 
 
 def used_today():
@@ -99,6 +105,7 @@ def read_upload(upload, status):
     if cached.exists():
         status.write(f"Using the saved reading of {upload.name}")
         r = json.loads(cached.read_text())
+        r["conclusions"] = {**r.get("conclusions", {}), **interpret(r["fields"])}
         if "scan_quality" not in r:          # saved before the scan check existed
             from gemx.ingest import load_pages
             from gemx.pipeline import add_scan_quality
@@ -106,8 +113,9 @@ def read_upload(upload, status):
             cached.write_text(json.dumps(r, indent=2, ensure_ascii=False))
         return r, True
     if DAILY_LIMIT is not None and used_today() >= DAILY_LIMIT:
-        raise SystemExit(f"Today's free checks are used up ({DAILY_LIMIT} new readings a day, to stay within the "
-                         "free AI quota). Try one of the samples, or come back tomorrow.")
+        raise LimitReached(f"Today's {DAILY_LIMIT} free checks have been used up. This prototype runs on a free AI "
+                           "plan, so it reads a limited number of new reports each day. Switch on **Try it with a "
+                           "sample** above to see a full check right away, or come back tomorrow.")
     from gemx.pipeline import extract_report
     status.write(f"Reading {upload.name} …")
     result = extract_report(path, get_llm())
@@ -137,6 +145,48 @@ def load_readings():
                      "seconds": sum(timed) if len(timed) == len(usage) else None,
                      "model": usage[-1].get("model", "")})
     return rows
+
+
+def accuracy_tab():
+    st.markdown("#### How accurate is it?")
+    a, b, c = st.columns(3)
+    a.metric("Fields read correctly", "110 / 110", help="On 11 real lab reports, after the last rule fix")
+    b.metric("Kept-aside test", "49 / 50", help="5 reports never used while building, scored before any fix")
+    c.metric("Unsafe errors", "0", help="Never stated anything more strongly than the report did")
+    st.markdown("""
+**What was tested.** 11 real laboratory reports, from **GIA, AGL, Lotus Gemology, IGI** and an Indian
+**IIGJ (GTL Jaipur)** certificate for a Pukhraj, as PDFs and as images. For each one I wrote down by hand what
+the report says (lab, report number, date, gemstone, species, natural or not, weight, how the weight was
+measured, heat treatment and origin), then scored the tool against that answer key: 110 fields in all.
+
+**Kept aside.** 5 of the 11 reports were never looked at while building. The tool got 49 of their 50 fields right
+on the first try. The one miss was an AGL report that writes *"Standard: None"* to mean no heating. That wording
+rule is now fixed, along with common Indian certificate wording such as *"Heated: No"*, *"Treatment: None"* and
+*"Untreated"*, and weights printed in both carats and ratti.
+
+**The safety rule.** The tool may say *not stated* when it isn't sure, but it must never say more than the report
+does. Across all 110 fields it never did: no report was read as unheated, natural or from a named origin unless it
+said so.
+
+**Edge cases.** Three made-up test reports (the samples on the first tab) check the hard cases:
+a seller claiming Kashmir when the report gives no origin, two reports for one ruby that disagree on weight and
+heating, and a blurry phone photo. The blurry photo is how I found that the AI can misread digits without any
+warning, which is why the tool now scores every photo for sharpness before trusting it.
+""")
+    with st.expander("What it can't do"):
+        st.markdown("""
+- **It can't prove a report is genuine.** It reads what the document says. Only the issuing lab's own record can
+  confirm the report is real and belongs to this stone, so every result ends with the lab's check page and the
+  number to enter.
+- **It can't judge the stone itself.** Colour, quality and whether the stone in hand matches the report need a
+  gemmologist.
+- **Labs it hasn't seen yet** may word things differently. When it can't find a clear statement, it says
+  *not stated* rather than guessing.
+- **Very poor photos** are flagged as *Need a clearer scan* and their numbers are marked as needing confirmation.
+""")
+    st.markdown("<p class='hint'>The real reports used for testing are not published with the code, to respect the "
+                "labs' and owners' rights. The test method and scores are in <code>eval/</code> on GitHub.</p>",
+                unsafe_allow_html=True)
 
 
 def models_tab():
@@ -172,14 +222,19 @@ def models_tab():
     m1.metric("Reports measured", len(rows))
     m2.metric("Tokens per report (in / out)", f"{tin:,.0f} / {tout:,.0f}")
     timed = [s for v in speed.values() for s in v]
-    m3.metric("Time per report (Gemini)", f"{sum(timed) / len(timed):.1f} s" if timed else "not yet")
+    m3.metric("Time per report (Gemini, free tier)", f"{sum(timed) / len(timed):.0f} s" if timed else "not yet",
+              help="Measured on Gemini's free plan, where requests wait in a queue")
+    if timed:
+        st.caption(f"Speed is measured on {len(timed)} report{'s' if len(timed) != 1 else ''} read on Gemini's free plan, "
+                   "where requests wait in a shared queue, so this is far slower than a paid plan would be. "
+                   "A typed PDF needs one quick call; a photo needs a second call to copy its text, which is the slow part.")
 
     table = []
     for company, model, pin, pout, boff, used in PROVIDERS:
         per = per_check(tin, tout, pin, pout) * ((1 - boff) if batch else 1)
         secs = speed.get(model)
         if secs:
-            sp = f"{sum(secs) / len(secs):.1f} s (measured, {len(secs)} reports)"
+            sp = f"{sum(secs) / len(secs):.0f} s (free tier, {len(secs)} measured)"
         elif used:
             sp = "measured on the next fresh check"
         else:
@@ -213,10 +268,13 @@ def models_tab():
 """)
 
 
-tab_check, tab_models = st.tabs(["Check a report", "AI models & cost"])
+tab_check, tab_accuracy, tab_models = st.tabs(["Check a report", "How accurate is it?", "AI models & cost"])
 
 with tab_models:
     models_tab()
+
+with tab_accuracy:
+    accuracy_tab()
 
 with tab_check:
     use_sample = st.toggle("Try it with a sample (no files needed)")
@@ -260,6 +318,10 @@ with tab_check:
                                       type=TYPES, key="lab")
         st.markdown("<p class='hint'>Uploaded files are read by Google Gemini. Please don't upload documents "
                     "you need to keep private.</p>", unsafe_allow_html=True)
+        if DAILY_LIMIT is not None:
+            left = max(DAILY_LIMIT - used_today(), 0)
+            st.markdown(f"<p class='hint'>{left} of {DAILY_LIMIT} free checks left today. Samples don't use any.</p>",
+                        unsafe_allow_html=True)
 
     ready = report is not None and (claim_text.strip() if mode.startswith("Seller's description") else second is not None)
     if st.button("Check report", type="primary", disabled=not ready, width="stretch"):
@@ -274,9 +336,12 @@ with tab_check:
                 lab_record = mode.startswith("Seller's report against")
                 doc = render(first, claim, claim_rows, other, report_rows, second_is_lab_record=lab_record)
                 status.update(label="Done", state="complete", expanded=False)
-            st.session_state["last"] = {"doc": doc, "name": Path(report.name).stem,
+            card = report_card(first, claim_text, claim_rows, other, report_rows, second_is_lab_record=lab_record)
+            st.session_state["last"] = {"doc": doc, "card": card, "name": Path(report.name).stem,
                                         "results": [first] + ([other] if other else []),
                                         "fresh": [not cached1] + ([not cached2] if other else [])}
+        except LimitReached as e:
+            st.info(str(e))
         except SystemExit as e:          # friendly messages from the AI layer (quota, no key)
             st.error(str(e))
         except Exception as e:
@@ -290,10 +355,22 @@ with tab_check:
                 st.warning(f"**Need a clearer scan.** {r['file']} is {why or 'unclear'}, so letters and numbers "
                            "may be misread. The report number, date and weight are marked *needs confirmation*. "
                            "Ask the seller for a sharp, well-lit photo taken straight on, or the original PDF.")
-        st.download_button("Download this document", last["doc"].encode("utf-8"),
-                           file_name=f"AstroLaabh_check_{last['name']}.html", mime="text/html",
-                           width="stretch")
-        st.caption("Open the downloaded file in a browser and use Print → Save as PDF to share it.")
+        d1, d2 = st.columns(2)
+        d1.download_button("Download report card (PDF)", last["card"], file_name=f"AstroLaabh_card_{last['name']}.pdf",
+                           mime="application/pdf", type="primary", width="stretch")
+        d2.download_button("Download full check (HTML)", last["doc"].encode("utf-8"),
+                           file_name=f"AstroLaabh_check_{last['name']}.html", mime="text/html", width="stretch")
+        with st.expander("How to read this result"):
+            st.markdown("""
+- 🟢 **Matches**: the report says the same as the seller (or the two reports agree).
+- 🔴 **Does not match**: the report says something different. Don't go ahead until the seller explains it.
+- 🟡 **Not confirmed by the report**: the report doesn't mention it, so the seller's claim is unsupported.
+  For example, a report that says *natural* doesn't say *unheated*.
+- **Not stated** in *What the report says* means the report has no clear statement for that field. The tool never
+  fills a gap with a guess.
+- Every fact shows the **page and exact words** it was read from, so you can check it against the report yourself.
+- **Confirm it with the lab** gives the lab's own check page. That's the only way to know the report is genuine.
+""")
         # data: URL = isolated frame with its own origin, so text read from uploads can't reach the app
         st.iframe("data:text/html;base64," + base64.b64encode(last["doc"].encode("utf-8")).decode(), height=1500)
 
@@ -316,3 +393,8 @@ with tab_check:
                              f"contrast {q['contrast']} → {verdict}")
         with st.expander("Technical details (what the AI read, and every check)"):
             st.json(last["results"][0], expanded=False)
+
+st.markdown("""<div style="text-align:center;color:#8a8378;font-size:.8rem;margin-top:3rem;padding-top:1rem;border-top:1px solid #ebe5da">
+Built by Tanay Soni for the AstroLaabh Founder's Office assignment ·
+<a href="https://github.com/sonitanay23/astrolaabh-report-check" style="color:#8a6a3a">Code on GitHub</a><br>
+A prototype: it reads what a report says and does not prove that a report is genuine.</div>""", unsafe_allow_html=True)

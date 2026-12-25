@@ -11,3 +11,8 @@ __pycache__/
 # real lab reports belong to their labs/sellers: keep only the synthetic test cases
 reports/*
 !reports/test_cases/
+# Reddit data collected for Part 2 (not ours to republish)
+part2/data/
+part2/manual/*.html
+part2/manual/*.htm
+part2/manual/*_files/

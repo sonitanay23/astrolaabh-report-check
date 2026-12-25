@@ -57,6 +57,15 @@ Strict rules:
      labels (e.g. Standard / Additional), quote the most important one in quote and put the full
      combined wording in value.
    - origin: the geographic origin/provenance opinion.
+   Indian certificates (GTL/IIGJ Jaipur, GII, IGI India and others) often differ:
+   - report_number may be labelled "Certificate No.", "Ref. No." or "Report No.". Use that number,
+     not a batch, invoice or serial number printed elsewhere.
+   - variety may carry a Hindi or trade name, e.g. "Natural Yellow Sapphire (Pukhraj)": copy it as
+     printed. Do not translate or add a name the report does not print.
+   - weight may be given in carats and ratti together, e.g. "5.25 Cts (5.77 Ratti)": put the whole
+     text in value so both figures are kept.
+   - treatment may sit under "Comments", "Remarks" or "Conclusion" (e.g. "Heated", "Untreated",
+     "Glass filled"). Quote it from there if there is no treatment label.
 5. is_lab_report: true if the document is in the FORMAT of a gemstone laboratory report, i.e. it
    lists details of a specific stone (such as weight, identification, report number).
    Do NOT judge whether the report is genuine, real or a sample: that is checked separately.

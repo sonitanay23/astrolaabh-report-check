@@ -1,3 +1,4 @@
+import re
 """Compare a report with a seller's claim, or with a second report. Plain rules only.
 
 Every row says: what was claimed, what the report says (with its quote), a status,
@@ -72,7 +73,7 @@ def compare_claim(result, claim):
                              "The report does not state whether the stone is natural or lab-grown.",
                              "Ask for a report that states natural or synthetic."))
         else:
-            label = "natural" if got == "natural" else "laboratory-grown"
+            label = {"natural": "natural", "composite": "a composite (glass-filled) stone"}.get(got, "laboratory-grown")
             rows.append(_row("Natural or lab-grown", want["said"], label, ev,
                              "match" if got == want["value"] else "conflict",
                              f"The report says the stone is {label}."
@@ -103,6 +104,18 @@ def compare_claim(result, claim):
             rows.append(_row("Other treatments", "untreated", treatment, ev, "conflict",
                              "The seller says untreated, but the report notes clarity enhancement.",
                              "Describe the stone as clarity enhanced."))
+
+    # Glass-filled and composite stones are common in the ruby market and sell far below natural ruby.
+    # Flag them whatever the seller claimed.
+    treatment_text, tev = _f(result, "treatment")
+    ident_text, iev = _f(result, "identity_statement")
+    glassy = re.search(r"glass[- ]fill|lead[- ]glass|composite", f"{treatment_text or ''} {ident_text or ''}", re.I)
+    if glassy and not any(r["topic"] == "Other treatments" for r in rows):
+        rows.append(_row("Glass filling", claim.get("heat", {}).get("said") or "not mentioned",
+                         treatment_text or ident_text, tev or iev, "conflict",
+                         "The report says the stone is glass-filled or a composite. These are worth far less "
+                         "than a natural, untreated stone.",
+                         "Describe the stone exactly as the report does, and price it as a treated stone."))
 
     if "origin" in claim:
         want = claim["origin"]["value"]
