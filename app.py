@@ -40,6 +40,8 @@ T = "reports/test_cases/"
 SAMPLES = {
     "Kashmir claimed, report gives no origin (T1)": ("claim", T + "T1_neelam_no_origin.pdf", T + "T1_seller_listing.txt"),
     "Two reports for one ruby, different weights (T2)": ("second", T + "T2a_ruby_first.png", T + "T2b_ruby_second.pdf"),
+    "Sold as unheated, report gives no treatment statement (T3)": ("claim", T + "T1_neelam_no_origin.pdf",
+                                      "Natural unheated Blue Sapphire (Neelam), 5.21 ct, lab certified"),
     "Blurry photo of a report (T4)": ("claim", T + "T4_blurry_scan.jpg",
                                       "Natural Ruby 10.90 ct, unheated, Burma, report STL-26-2001"),
 }

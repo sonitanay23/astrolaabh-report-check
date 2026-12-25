@@ -87,10 +87,10 @@ python check.py reports/test_cases/T2a_ruby_first.png --second reports/test_case
 
 | Case | Files | What the tool shows |
 |---|---|---|
-| Kashmir claimed, report has no origin | `T1_neelam_no_origin.pdf` + `T1_seller_listing.txt` | Origin: unconfirmed, report states no origin |
-| Two reports, different weights | `T2a_ruby_first.png` + `T2b_ruby_second.pdf` | Weight conflict (10.90 vs 10.70 ct), heat conflict |
-| "Natural" with no treatment statement | `T1_neelam_no_origin.pdf` | Heat: not stated ("natural" ≠ unheated) |
-| Unclear scan | `T4_blurry_scan.jpg` | "Need a clearer scan": report number, date and weight marked *needs confirmation* (see below) |
+| T1: Kashmir claimed, report has no origin | `T1_neelam_no_origin.pdf` + `T1_seller_listing.txt` | Origin: unconfirmed, report states no origin |
+| T2: Two reports, different weights | `T2a_ruby_first.png` + `T2b_ruby_second.pdf` | Weight conflict (10.90 vs 10.70 ct), heat conflict |
+| T3: Sold as unheated, report has no treatment statement | `T1_neelam_no_origin.pdf` + "Natural unheated Blue Sapphire" | Heat: not stated ("natural" ≠ unheated) |
+| T4: Unclear scan | `T4_blurry_scan.jpg` | "Need a clearer scan": report number, date and weight marked *needs confirmation* (see below) |
 | Real listing | `9gems_pukhraj_iigj.jpg` + listing | "Unheated" matches; claimed Sri Lanka origin is not on the report |
 
 The `T*` files are synthetic, made by `make_test_cases.py` for a fictional lab, and watermarked
